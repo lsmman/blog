@@ -23,14 +23,22 @@ python -m crawlers.kcif.crawler --pages 2 --per-page 30
 ```
 저장소 루트에서 실행한다 (`crawlers.kcif.crawler` 패키지 경로).
 
+## PDF 다운로드
+브라우저(Aside)로 `filePreview` 흐름을 관찰해 다운로드 경로를 확정했다:
+- 다운로드: `GET /common/file/reportFileDownload?atch_no=<token>&lang=KR`
+  → `application/octet-stream`, 실제 PDF. **비로그인으로 동작**(선행 AuthCheck 불필요).
+- `atch_no` = 목록 onclick `filePreview(...)`의 5번째 인자 = 파서의 `pdf_atch_no`.
+  이미 URL-encoded 상태라 쿼리에 그대로 넣는다(재인코딩 금지).
+- 일부 리포트는 접근 제한/로그인 필요라 PDF가 아닌 응답이 온다 → `download_pdf`가 None 반환.
+
+`--pdf` 플래그로 신규 리포트의 PDF를 `data/<rpt_no>.pdf`에 저장한다. (gitignore)
+
 ## 상태·산출
 - `state.json` — 처리한 `rpt_no` 집합 + 마지막 실행 시각. (gitignore)
 - `data/<rpt_no>.json` — 리포트 메타데이터. (gitignore)
+- `data/<rpt_no>.pdf` — `--pdf` 사용 시 원문 PDF. (gitignore)
 
-## 미구현 (TODO)
-- **PDF 다운로드**: 목록은 `filePreview(암호화키…, 'pdf', 파일명, …)` 만 노출.
-  실제 다운로드 엔드포인트는 공통 JS의 `filePreview` 정의를 역설계해야 한다.
-  현재는 `pdf_filename`과 `pdf_args`(암호화 파라미터)만 캡처해 둔다.
+## TODO
 - 주기 실행(GitHub Actions cron) → 신규 있으면 분석 초안 생성 커맨드 연결.
 
 ## 주의

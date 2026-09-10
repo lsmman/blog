@@ -22,9 +22,10 @@ from pathlib import Path
 
 import requests
 
-from .parser import parse_list, Report
+from .parser import parse_list, Report, BASE
 
 LIST_URL = "https://www.kcif.or.kr/report/reportList"
+DOWNLOAD_URL = BASE + "/common/file/reportFileDownload"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36"
 
 HERE = Path(__file__).resolve().parent
@@ -53,6 +54,28 @@ def fetch_list(pg: int = 1, pp: int = 10, *, timeout: int = 15) -> str:
     return resp.text
 
 
+def download_pdf(report: Report, dest_dir: Path, *, timeout: int = 30) -> Path | None:
+    """Download a report PDF via its atch_no token. Returns saved path or None.
+
+    Endpoint: GET /common/file/reportFileDownload?atch_no=<token>&lang=KR
+    (no AuthCheck needed for public reports). The atch_no from the list onclick
+    is already URL-encoded, so it goes into the query verbatim -- passing it via
+    requests params= would double-encode it. Returns None if the report has no
+    token or the response is not a PDF (access-restricted / login-required).
+    """
+    if not report.pdf_atch_no:
+        return None
+    url = f"{DOWNLOAD_URL}?atch_no={report.pdf_atch_no}&lang=KR"
+    resp = requests.get(url, headers={"User-Agent": UA}, timeout=timeout)
+    resp.raise_for_status()
+    if not resp.content.startswith(b"%PDF-"):
+        return None
+    dest_dir.mkdir(exist_ok=True)
+    path = dest_dir / f"{report.rpt_no}.pdf"
+    path.write_bytes(resp.content)
+    return path
+
+
 def collect(pages: int = 1, per_page: int = 30, *, delay: float = 1.0) -> list[Report]:
     """Fetch `pages` pages and return parsed reports (newest first, de-duped)."""
     seen_ids: set[str] = set()
@@ -68,7 +91,7 @@ def collect(pages: int = 1, per_page: int = 30, *, delay: float = 1.0) -> list[R
     return reports
 
 
-def run(pages: int, per_page: int, *, save: bool = True) -> list[Report]:
+def run(pages: int, per_page: int, *, save: bool = True, pdf: bool = False) -> list[Report]:
     state = _load_state()
     seen = set(state.get("seen", []))
     fetched = collect(pages=pages, per_page=per_page)
@@ -80,6 +103,8 @@ def run(pages: int, per_page: int, *, save: bool = True) -> list[Report]:
             (DATA_DIR / f"{r.rpt_no}.json").write_text(
                 json.dumps(r.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8"
             )
+            if pdf:
+                download_pdf(r, DATA_DIR)
         state["seen"] = sorted(seen | {r.rpt_no for r in fetched}, key=int, reverse=True)
         state["last_run"] = datetime.now(timezone.utc).isoformat()
         _save_state(state)
@@ -92,9 +117,10 @@ def main() -> None:
     ap.add_argument("--pages", type=int, default=1, help="how many list pages to scan")
     ap.add_argument("--per-page", type=int, default=30, help="reports per page (pp)")
     ap.add_argument("--list-new", action="store_true", help="print new reports without saving")
+    ap.add_argument("--pdf", action="store_true", help="also download each new report's PDF to data/")
     args = ap.parse_args()
 
-    new = run(args.pages, args.per_page, save=not args.list_new)
+    new = run(args.pages, args.per_page, save=not args.list_new, pdf=args.pdf)
     print(f"new reports: {len(new)}")
     for r in new:
         print(f"  {r.rpt_no} {r.date} [{r.category}] {r.title}")

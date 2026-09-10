@@ -26,9 +26,10 @@ class Report:
     view_url: str                     # absolute reportView URL
     tags: list[str] = field(default_factory=list)
     views: int | None = None
-    # PDF preview params captured from filePreview(...); actual download URL is
-    # resolved separately (encrypted file keys), so keep raw args for later.
+    # PDF params captured from filePreview(sdir, sname, 'pdf', filename, atch_no).
+    # atch_no is the download token; keys stay URL-encoded as in the onclick.
     pdf_filename: str | None = None
+    pdf_atch_no: str | None = None    # pdf_args[4]: token for reportFileDownload
     pdf_args: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -101,6 +102,7 @@ def parse_list(html: str) -> list[Report]:
 
         btn = li.select_one("button.preview, button[onclick*='filePreview']")
         pdf_name, pdf_args = _parse_preview(btn.get("onclick", "")) if btn else (None, [])
+        atch_no = pdf_args[4] if len(pdf_args) >= 5 else None
 
         out.append(Report(
             rpt_no=rpt_no,
@@ -112,6 +114,7 @@ def parse_list(html: str) -> list[Report]:
             tags=tags,
             views=int(re.sub(r"\D", "", views_el.get_text()) or 0) if views_el else None,
             pdf_filename=pdf_name,
+            pdf_atch_no=atch_no,
             pdf_args=pdf_args,
         ))
     return out
