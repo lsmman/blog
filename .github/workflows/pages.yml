@@ -1,0 +1,80 @@
+name: Deploy Jekyll sites to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sites/**'
+      - '_source/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      # Run Bundler in each site so missing lockfiles are generated there.
+      - name: Build tech-ko
+        working-directory: sites/tech-ko
+        run: bundle install && bundle exec jekyll build --baseurl "/blog/tech-ko"
+
+      - name: Build asset
+        working-directory: sites/asset
+        run: bundle install && bundle exec jekyll build --baseurl "/blog/asset"
+
+      - name: Combine sites
+        run: |
+          mkdir -p public/tech-ko public/asset
+          cp -a sites/tech-ko/_site/. public/tech-ko/
+          cp -a sites/asset/_site/. public/asset/
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="ko">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>블로그</title>
+          </head>
+          <body>
+            <h1>블로그</h1>
+            <ul>
+              <li><a href="/blog/tech-ko/">장인정신 — 기술 블로그</a></li>
+              <li><a href="/blog/asset/">자산 분석</a></li>
+            </ul>
+          </body>
+          </html>
+          HTML
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
