@@ -1,0 +1,20 @@
+# Assumed export headers; adjust them to match the broker's actual CSV.
+name: kiwoom
+encoding: cp949
+delimiter: ","
+columns:
+  date: 거래일자
+  ticker: 종목코드
+  name: 종목명
+  side: 매매구분
+  quantity: 수량
+  price: 단가
+  amount: 거래금액
+  fee: 수수료
+  currency: 통화
+normalize:
+  side:
+    매수: buy
+    매도: sell
+  default_currency: KRW
+  number_strip: [",", "원", " "]
