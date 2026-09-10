@@ -1,0 +1,27 @@
+# 증권사 CSV 컬럼 매핑 예시.
+# scripts/import.py 가 이 프로필로 거래내역 CSV를 파싱해 private/holdings.yaml 을 갱신한다.
+# 실제 증권사 프로필은 거래내역 CSV 헤더를 보고 만든다 (구현 중 확정).
+
+name: example
+encoding: utf-8        # 증권사에 따라 cp949(euc-kr) 인 경우 많음
+delimiter: ","
+
+# CSV 헤더명 → 표준 필드 매핑
+columns:
+  date: "거래일자"       # 체결일
+  ticker: "종목코드"
+  name: "종목명"
+  side: "매매구분"       # 매수/매도
+  quantity: "수량"
+  price: "단가"
+  amount: "거래금액"
+  fee: "수수료"
+  currency: "통화"       # 없으면 default_currency 사용
+
+# 값 정규화 규칙
+normalize:
+  side:
+    매수: buy
+    매도: sell
+  default_currency: KRW
+  number_strip: [",", "원", " "]   # 숫자에서 제거할 문자

@@ -1,0 +1,31 @@
+# === 사적 데이터 — 절대 커밋 금지 ===
+private/
+
+# 크롤러가 내려받은 원문/PDF (저작권, 용량)
+crawlers/*/data/
+crawlers/*/state.json
+
+# 엔진 발행 이력/큐 (로컬 상태)
+engine/state/*.json
+
+# Jekyll 빌드 산출물
+_site/
+.jekyll-cache/
+.jekyll-metadata
+sites/*/_site/
+sites/*/.jekyll-cache/
+
+# Ruby / Bundler
+.bundle/
+vendor/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+*.swp

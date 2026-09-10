@@ -1,0 +1,19 @@
+title: 장인정신
+description: 하나의 도메인을 장인의 태도로 파고드는 기술 블로그
+lang: ko-KR
+baseurl: "/tech-ko"
+url: "https://lsmman.github.io"
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# 원본은 _source/ko/tech/ 에 있고, 엔진(engine/adapters/jekyll.py)이
+# 여기 _posts/ 로 렌더한다. _posts/ 는 생성물이다.
+permalink: /:categories/:title/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,19 @@
+title: 자산 분석
+description: 포트폴리오와 국제금융 리포트를 읽고 정리하는 자산 분석 노트
+lang: ko-KR
+baseurl: "/asset"
+url: "https://lsmman.github.io"
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# 공개 분석글 원본은 _source/ko/asset/ 에 있고, 엔진이 여기 _posts/ 로 렌더한다.
+# private/ 의 사적 데이터는 절대 이 사이트에 포함되지 않는다.
+permalink: /:categories/:title/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

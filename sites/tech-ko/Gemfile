@@ -1,0 +1,11 @@
+source "https://rubygems.org"
+
+# GitHub Pages 호환 빌드
+gem "github-pages", group: :jekyll_plugins
+gem "jekyll-feed"
+gem "jekyll-seo-tag"
+
+# Ruby 3.4+ 표준 라이브러리 분리 대응
+gem "webrick"
+gem "csv"
+gem "base64"
