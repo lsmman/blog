@@ -1,0 +1,13 @@
+{{- /* Root /404.html for GitHub Pages (Hugo only builds /ko/404.html and
+  /en/404.html in this multilingual setup). Plain links to both languages. */ -}}
+{{ define "title" }}404 | {{ site.Title }}{{ end }}
+{{ define "main" }}
+<h1>404</h1>
+<p lang="ko">페이지를 찾을 수 없습니다.</p>
+<p lang="en">Page not found.</p>
+<p>
+  <a href="{{ "ko/" | relURL }}" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
+  ·
+  <a href="{{ "en/" | relURL }}" data-lang="en" hreflang="en" lang="en">English</a>
+</p>
+{{ end }}

@@ -1,0 +1,21 @@
+{{- /* Overrides the theme's index.html: the language home is the post list. */ -}}
+{{ define "title" }}{{ site.Title }}{{ end }}
+{{ define "main" }}
+{{ .Content }}
+<ul class="blog-posts">
+  {{ range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+  <li>
+    <span>
+      <i>
+        <time datetime='{{ .Date.Format "2006-01-02" }}'>
+          {{ .Date.Format (default "02 Jan, 2006" site.Params.dateFormat) }}
+        </time>
+      </i>
+    </span>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </li>
+  {{ else }}
+  <li>{{ if eq .Language.Name "ko" }}아직 글이 없습니다.{{ else }}No posts yet{{ end }}</li>
+  {{ end }}
+</ul>
+{{ end }}

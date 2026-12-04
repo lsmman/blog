@@ -1,0 +1,10 @@
+{{- /* "/" — language chooser. The script in custom_head.html moves the
+  visitor on; this body is what crawlers and no-script browsers see. */ -}}
+{{ define "title" }}{{ site.Title }}{{ end }}
+{{ define "main" }}
+<p>
+  <a href="{{ "ko/" | relURL }}" data-lang="ko" hreflang="ko" lang="ko">한국어</a>
+  ·
+  <a href="{{ "en/" | relURL }}" data-lang="en" hreflang="en" lang="en">English</a>
+</p>
+{{ end }}

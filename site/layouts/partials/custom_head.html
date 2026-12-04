@@ -1,0 +1,49 @@
+{{- /* Pretendard, self-hosted (SIL OFL, see static/fonts/pretendard/LICENSE.txt).
+  The dynamic-subset CSS splits the font into ~90 small files with
+  unicode-range, so a page downloads only the pieces its text needs. */ -}}
+<link rel="stylesheet" href="{{ "fonts/pretendard/pretendardvariable-dynamic-subset.css" | relURL }}" />
+<style>
+  :root {
+    --font-main: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --font-secondary: var(--font-main);
+    --font-scale: 18px;
+    --width: 640px;
+  }
+
+  body {
+    word-break: keep-all;
+  }
+
+  main {
+    line-height: 1.7;
+  }
+
+  .lang-switch {
+    margin: 0;
+    font-size: 0.85em;
+    text-align: right;
+  }
+</style>
+{{- if eq .Layout "root" }}
+<script>
+  // Only on "/": open /ko/ or /en/. A language the visitor picked with the
+  // switch link wins over the browser language. Location (IP) is not used.
+  (function () {
+    var lang;
+    try { lang = localStorage.getItem("lang"); } catch (e) {}
+    if (lang !== "ko" && lang !== "en") {
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+      lang = /^ko(-|$)/i.test(nav) ? "ko" : "en";
+    }
+    location.replace("{{ "" | relURL }}" + lang + "/");
+  })();
+</script>
+{{- end }}
+<script>
+  // Remember the language the visitor picks with the switch link.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-lang]");
+    if (!a) return;
+    try { localStorage.setItem("lang", a.getAttribute("data-lang")); } catch (err) {}
+  });
+</script>

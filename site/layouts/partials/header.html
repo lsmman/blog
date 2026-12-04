@@ -1,0 +1,29 @@
+{{- /* Overrides the theme's header.html: adds the language switch on top. */ -}}
+{{- $page := . -}}
+{{- $bare := in (slice "root" "notfound") .Layout -}}
+{{- if not $bare }}
+<p class="lang-switch">
+  {{- range $i, $lang := slice "ko" "en" }}
+  {{- if $i }} · {{ end }}
+  {{- $label := cond (eq $lang "ko") "한국어" "English" }}
+  {{- if eq $page.Language.Name $lang }}
+  <span aria-current="true">{{ $label }}</span>
+  {{- else }}
+  {{- $href := printf "/%s/" $lang | relURL }}
+  {{- /* Posts are separate writings per language, never translations, so a
+    post links to the other language's home. Other pages (About) link to
+    their translation when one exists. */ -}}
+  {{- if ne $page.Section "blog" }}
+  {{- range $page.Translations }}{{ if eq .Language.Name $lang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+  {{- end }}
+  <a href="{{ $href }}" data-lang="{{ $lang }}" hreflang="{{ $lang }}" lang="{{ $lang }}">{{ $label }}</a>
+  {{- end }}
+  {{- end }}
+</p>
+{{- end }}
+<a href="{{ if $bare }}{{ "" | relURL }}{{ else }}{{ "" | relLangURL }}{{ end }}" class="title">
+  <h2>{{ site.Title }}</h2>
+</a>
+{{- if not $bare }}
+<nav>{{- partial "nav.html" . -}}</nav>
+{{- end }}

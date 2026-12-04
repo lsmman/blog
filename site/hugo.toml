@@ -1,0 +1,79 @@
+baseURL = "https://lsmman.com/"
+# Site title: the single place to change it. Header, <title>, og:site_name,
+# default og:title, RSS title and the root page all read this value.
+# static/images/og.png is drawn from it too: redraw with tools/og-image/.
+title = "Theo Lsmman Lim"
+theme = "hugo-bearblog"
+
+enableRobotsTXT = true
+
+# Korean and English are separate writings, not translations of each other.
+# Each language lives under its own path: /ko/ and /en/.
+defaultContentLanguage = "ko"
+defaultContentLanguageInSubdir = true
+# Hugo would otherwise write a meta-refresh page at "/" that sends everyone
+# to /ko/. We render our own "/" (content/ko/_root.md, layout "root") that
+# picks the language from the browser and still has readable links and OG
+# tags for crawlers that do not run scripts.
+disableDefaultLanguageRedirect = true
+
+# Tags are not part of the first version.
+disableKinds = ["taxonomy", "term"]
+
+[permalinks]
+  [permalinks.page]
+    blog = "/:slug/"
+
+[params]
+  # Shared share-preview image (1200x630). A post can override it with
+  # `images = ["..."]` in its front matter.
+  images = ["images/og.png"]
+
+[languages]
+  [languages.ko]
+    weight = 1
+    locale = "ko-KR"
+    label = "한국어"
+    contentDir = "content/ko"
+    [languages.ko.params]
+      # Placeholder. Theo decides the real text later.
+      description = "Theo Lsmman Lim 의 글"
+      dateFormat = "2006-01-02"
+    [[languages.ko.menus.main]]
+      name = "홈"
+      pageRef = "/"
+      weight = 1
+    [[languages.ko.menus.main]]
+      name = "소개"
+      pageRef = "/about"
+      weight = 2
+    [[languages.ko.menus.main]]
+      name = "RSS"
+      url = "/ko/index.xml"
+      weight = 3
+
+  [languages.en]
+    weight = 2
+    locale = "en-US"
+    label = "English"
+    contentDir = "content/en"
+    [languages.en.params]
+      # Placeholder. Theo decides the real text later.
+      description = "Writing by Theo Lsmman Lim"
+    [[languages.en.menus.main]]
+      name = "Home"
+      pageRef = "/"
+      weight = 1
+    [[languages.en.menus.main]]
+      name = "About"
+      pageRef = "/about"
+      weight = 2
+    [[languages.en.menus.main]]
+      name = "RSS"
+      url = "/en/index.xml"
+      weight = 3
+
+[markup]
+  [markup.highlight]
+    style = "friendly"
+    codeFences = true
