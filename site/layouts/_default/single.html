@@ -1,0 +1,24 @@
+{{- /* Overrides the theme's single.html: adds the preview banner.
+  preview_mode / preview_label are written by tools/post.py at build time. */ -}}
+{{ define "main" }}
+{{- if .Params.preview_mode }}
+<p class="preview-banner">미리보기입니다. 공개 예정: {{ .Params.preview_label }}</p>
+{{- end }}
+{{ if eq .Type "blog" }}{{ if not .Params.menu }}
+<h1>{{ .Title }}</h1>
+{{- if not .Params.preview_mode }}
+<p>
+  <i>
+    <time datetime='{{ .Date.Format "2006-01-02" }}'>
+      {{ .Date.Format (default "02 Jan, 2006" .Site.Params.dateFormat) }}
+    </time>
+  </i>
+</p>
+{{- end }}
+{{ end }}{{ end }}
+<content>
+  {{ .Content }}
+</content>
+
+{{- partial "post_footer.html" . -}}
+{{ end }}

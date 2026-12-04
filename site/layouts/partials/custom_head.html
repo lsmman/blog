@@ -18,12 +18,23 @@
     line-height: 1.7;
   }
 
+  .preview-banner {
+    padding: 0.5em 0.75em;
+    background: #fff3c4;
+    color: #5c4400;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
   .lang-switch {
     margin: 0;
     font-size: 0.85em;
     text-align: right;
   }
 </style>
+{{- if .Params.preview_mode }}
+<meta name="robots" content="noindex, nofollow" />
+{{- end }}
 {{- if eq .Layout "root" }}
 <script>
   // Only on "/": open /ko/ or /en/. A language the visitor picked with the

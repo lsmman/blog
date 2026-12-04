@@ -1,7 +1,8 @@
 ---
 title: "샘플 글"
 slug: "sample"
-date: 2026-12-04
+publish_at: "2026-12-04 00:00"
+preview_token: "c317a83b41aefb1b4bc2"
 description: "사이트 모양을 확인하려고 넣은 샘플 글입니다."
 ---
 

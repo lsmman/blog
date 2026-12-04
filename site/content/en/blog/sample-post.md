@@ -1,7 +1,8 @@
 ---
 title: "Sample post"
 slug: "sample"
-date: 2026-12-04
+publish_at: "2026-12-04 00:00"
+preview_token: "55b8767855dea1f1bfde"
 description: "A sample post to check how the site looks."
 ---
 
