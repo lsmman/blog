@@ -58,7 +58,7 @@ hugo                             # public/ 에 실제 사이트를 만든다. �
 
 ### 4. 올리기
 
-글 파일을 커밋하고 `main` 에 푸시하면 사이트에 반영된다(배포 설정은 요청서 7절 4단계에서 만든다. 아직 없다).
+글 파일을 커밋하고 `main` 에 푸시하면 GitHub Actions(`.github/workflows/pages.yml`)가 Hugo 로 빌드해 GitHub Pages 에 올린다. 진행은 https://github.com/lsmman/lsmman.com/actions 에서 본다. DNS 설정은 [docs/DNS.md](docs/DNS.md).
 
 ## 구조 메모 (고치는 사람용)
 
