@@ -19,7 +19,7 @@ Theo의 개인 사이트. Andrej Karpathy(karpathy.bearblog.dev), Sam Altman(blo
 | 레포 | 새 공개 레포 `lsmman/lsmman.com`. 기존 `lsmman/blog` 와 완전히 별개 |
 | 호스팅 | GitHub Pages. Vercel 은 쓰지 않는다 |
 | 도메인 | `lsmman.com` (2026-12-03 Theo가 Cloudflare Registrar 에서 구매, 네임서버 Cloudflare). 블로그는 루트에 둔다 |
-| 사이트 제목 | `Theo Lim` |
+| 사이트 제목 | ~~`Theo Lim`~~ → `Theo lsmman Lim` (2026-12-04 Theo 변경, DECISIONS #17) |
 | 첫 화면 | 방문자의 브라우저 언어를 보고 자동으로 한국어판 또는 영어판을 연다 (아래 3절) |
 | 한글 글꼴 | Pretendard. 어느 기기에서나 같은 모양으로 보이게 |
 | 페이지 | 글 목록(한국어, 영어 따로), 글 본문, About 1개, RSS |
@@ -38,7 +38,7 @@ GitHub Pages 는 정적 호스팅이라 서버에서 방문자를 가릴 수 없
 ## 4. 공유 미리보기
 
 - 모든 페이지에 `og:title`, `og:description`, `og:image`, `og:url`, `twitter:card`(summary_large_image) 가 나온다. 주소는 `https://lsmman.com/...` 절대 주소다.
-- 제목과 설명은 글마다 다르고, 그림은 공통 1장이다(1200x630, 사이트 제목 `Theo Lim`). 글 프런트매터에 그림을 넣으면 그 글만 그 그림이 나오게 해 둔다(글마다 다른 그림은 나중 일).
+- 제목과 설명은 글마다 다르고, 그림은 공통 1장이다(1200x630, 사이트 제목 `Theo lsmman Lim`. 2026-12-04 변경 전에는 `Theo Lim`). 글 프런트매터에 그림을 넣으면 그 글만 그 그림이 나오게 해 둔다(글마다 다른 그림은 나중 일).
 - 한국어 글은 `og:locale` 이 `ko_KR`, 영어 글은 `en_US`.
 
 ## 5. 한글 본문

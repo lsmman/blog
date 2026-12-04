@@ -1,6 +1,6 @@
 # lsmman.com
 
-Theo Lim 의 개인 사이트. 글만 있는 미니멀한 사이트이고, Theo가 쓰는 모든 글의 원본을 여기에 둔다. 한국어 글과 영어 글을 따로 싣는다(번역본이 아니라 서로 다른 글).
+Theo Lim 의 개인 사이트(사이트 제목 `Theo lsmman Lim`). 글만 있는 미니멀한 사이트이고, Theo가 쓰는 모든 글의 원본을 여기에 둔다. 한국어 글과 영어 글을 따로 싣는다(번역본이 아니라 서로 다른 글).
 
 Hugo 와 Hugo Bear Blog 테마로 만들고 GitHub Pages 로 `https://lsmman.com` 에 띄운다.
 
@@ -70,5 +70,6 @@ hugo                             # public/ 에 실제 사이트를 만든다. �
   - `layouts/_default/root.html` + `content/ko/_root.md`: 사이트 맨 앞 `/` (언어 고르는 페이지)
   - `layouts/index.rss.xml`: 언어별 RSS (`/ko/index.xml`, `/en/index.xml`), 글만 담는다
 - 글꼴: `static/fonts/pretendard/` (Pretendard 1.3.9 가변 글꼴 dynamic subset, SIL OFL 1.1, `LICENSE.txt` 동봉). 페이지에 필요한 글자 조각만 내려받는다.
-- 공유 미리보기 공통 그림: `static/images/og.png` (1200x630, "Theo Lim").
+- 사이트 제목: `hugo.toml` 의 `title` 한 곳에서 바꾼다. 머리 제목, 브라우저 탭, `og:site_name`, 기본 `og:title`, RSS 제목, `/` 페이지가 모두 이 값을 읽는다.
+- 공유 미리보기 공통 그림: `static/images/og.png` (1200x630, 사이트 제목을 Pretendard Bold 로 그림). 제목을 바꾸면 그림도 다시 그린다: `tools/og-image/og.js` 맨 위 주석의 명령을 실행하면 `hugo.toml` 의 제목을 읽어 다시 만든다.
 - 첫 화면 소개 한 줄(`content/*/_index.md`)과 소개 페이지(`content/*/about.md`)는 임시 문구다. Theo가 정한 뒤 바꾼다.

@@ -5,6 +5,7 @@
 {{- if .IsHome }}{{ $title = site.Title }}{{ end -}}
 {{- $desc := .Description -}}
 {{- if and (not $desc) .IsPage (ne .Layout "root") }}{{ $desc = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160 }}{{ end -}}
+{{- if and (not $desc) (eq .Layout "root") }}{{ $desc = printf "%s · 한국어 · English" site.Title }}{{ end -}}
 {{- if not $desc }}{{ $desc = site.Params.description }}{{ end -}}
 {{- $images := .Params.images | default site.Params.images -}}
 {{- $image := index $images 0 | absURL -}}
