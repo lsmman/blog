@@ -1,0 +1,38 @@
+{{- /* Overrides the theme's seo_tags.html.
+  Share previews (LinkedIn, X) need absolute URLs, a per-page title and
+  description, one shared image, and the page language as og:locale. */ -}}
+{{- $title := .Title | default site.Title -}}
+{{- if .IsHome }}{{ $title = site.Title }}{{ end -}}
+{{- $desc := .Description -}}
+{{- if and (not $desc) .IsPage (ne .Layout "root") }}{{ $desc = .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160 }}{{ end -}}
+{{- if not $desc }}{{ $desc = site.Params.description }}{{ end -}}
+{{- $images := .Params.images | default site.Params.images -}}
+{{- $image := index $images 0 | absURL -}}
+{{- $locale := replace .Language.Locale "-" "_" }}
+<meta name="description" content="{{ $desc }}" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:image" content="{{ $image }}" />
+{{- if not .Params.images }}
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+{{- end }}
+<meta property="og:image:alt" content="{{ site.Title }}" />
+<meta property="og:locale" content="{{ $locale }}" />
+{{- if eq .Layout "root" }}
+<meta property="og:locale:alternate" content="en_US" />
+{{- end }}
+{{- if and .IsPage (eq .Section "blog") }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- end }}
+
+<!-- X (Twitter) -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+<meta name="twitter:image" content="{{ $image }}" />
