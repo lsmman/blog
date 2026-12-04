@@ -2,7 +2,13 @@
 
 Theo가 Cloudflare 대시보드에 직접 넣는다. 워커는 Cloudflare 에 들어가지 않는다.
 
-## 지금 상태 (2026-12-04 10:05 KST, GitHub API 로 확인)
+## 레포 이전 (2026-12-04)
+
+사이트를 `lsmman/blog` 의 `site/` 로 옮기면서 Pages 사용자 도메인 `lsmman.com` 도 `lsmman/lsmman.com` 레포에서 `lsmman/blog` 레포로 옮겼다. Cloudflare DNS 레코드는 하나도 바꾸지 않았다(A·AAAA·`www` CNAME 은 레포가 아니라 계정 `lsmman.github.io` 를 가리키므로 그대로 쓴다). 지금 Pages 설정은 `gh api repos/lsmman/blog/pages` 로 본다. 워크플로는 `.github/workflows/site.yml`.
+
+아래 "옮기기 전 상태" 표와 순서는 처음 도메인을 붙일 때(옛 레포 `lsmman/lsmman.com`) 기록이다.
+
+## 옮기기 전 상태 (2026-12-04 10:05 KST, GitHub API 로 확인)
 
 | 항목 | 값 |
 |---|---|
@@ -82,8 +88,8 @@ dig lsmman.com +noall +answer -t A        # 185.199.108~111.153 네 개
 dig lsmman.com +noall +answer -t AAAA     # 2606:50c0:800x::153 네 개
 dig www.lsmman.com +nostats +nocomments +nocmd   # CNAME lsmman.github.io.
 dig _github-pages-challenge-lsmman.lsmman.com +nostats +nocomments +nocmd TXT   # 도메인 확인을 했을 때
-gh api repos/lsmman/lsmman.com/pages/health      # "is_valid": true, "is_proxied": false 가 나와야 한다
-gh api repos/lsmman/lsmman.com/pages --jq '{cname, https_enforced, https_certificate}'
+gh api repos/lsmman/blog/pages/health      # "is_valid": true, "is_proxied": false 가 나와야 한다
+gh api repos/lsmman/blog/pages --jq '{cname, https_enforced, https_certificate}'
 curl -sI https://lsmman.com/ | head -1           # 인증서가 붙은 뒤 200
 curl -sI http://www.lsmman.com/ | grep -i location   # lsmman.com 으로 이동
 ```

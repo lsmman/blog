@@ -1,7 +1,7 @@
 // Draws static/images/og.png (1200x630) with the site title from hugo.toml,
 // in Pretendard Bold from static/fonts/pretendard/.
 //
-// Usage (from the repo root; playwright-core is not a repo dependency):
+// Usage (from site/, the Hugo root; playwright-core is not a repo dependency):
 //   npm i --prefix /tmp/og playwright-core
 //   NODE_PATH=/tmp/og/node_modules node tools/og-image/og.js
 // It uses Playwright's cached Chromium (npx playwright install chromium once).

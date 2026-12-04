@@ -1,12 +1,11 @@
-name: Deploy Jekyll sites to GitHub Pages
+name: Deploy Jekyll sites to GitHub Pages (DISABLED - see README)
 
+# DISABLED 2026-12-04: this repo's single GitHub Pages slot now serves
+# lsmman.com from site/ (.github/workflows/site.yml). The automatic push
+# trigger is removed and the deploy job is switched off with `if: false`.
+# A manual run is skipped. To deploy these sites again, they need another
+# Pages slot (another repo); turning this back on would replace lsmman.com.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'sites/**'
-      - '_source/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +19,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages

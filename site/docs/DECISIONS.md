@@ -24,6 +24,7 @@
 | 16 | 예전 블로그 `lsmman.github.io` | "13.1" | 그대로 둔다. 링크도 안 건다 |
 | 17 | 사이트 제목 변경 (2026-12-04, 첫 로컬 스크린샷을 보고) | "Theo lsmman lim 으로 해줘" | 제목 `Theo lsmman Lim`. 대소문자(Theo·Lim 대문자, lsmman 소문자)는 PM 해석이고 Theo에게 확인 중. `hugo.toml` 의 `title` 한 곳과 `static/images/og.png` 만 바꾸면 되게 해 두었다. 레포 이름은 그대로 (**12-04 변경됨**: 대소문자는 #18) |
 | 18 | 제목 대소문자 (2026-12-04, l/I 비교 그림을 보고) | 3번 선택 | 제목 `Theo Lsmman Lim`. Pretendard 에서 소문자 l 이 대문자 I 처럼 보여("Theo Ismman Lim") 첫 글자를 대문자 L 로 바꿔 푼다. 글꼴 설정 cv05(꼬리 달린 l)는 쓰지 않는다. 도메인과 레포 이름 `lsmman.com` 은 소문자 그대로 |
+| 19 | 레포 합치기 (2026-12-04, PM Home 채팅) | "lsmman.com 프로젝트는 별도로 만들었네..? 이거 blog로 합쳐주고 lsmman.com 프로젝트는 삭제해" → 범위를 묻자 "전부: 사이트를 lsmman/blog 레포의 site/ 로 옮기고 거기서 lsmman.com 서비스, 옛 레포·폴더는 삭제" | #3·#4 를 바꾼다. 사이트는 `lsmman/blog` 의 `site/` 에 두고, 그 레포의 GitHub Pages 로 `lsmman.com` 을 띄운다. Pages 는 레포당 하나라 `blog` 의 기존 Jekyll 배포(`.github/workflows/pages.yml`)는 끈다(파일은 남김). 옛 레포·폴더 삭제는 PM 이 이전 결과를 확인한 뒤에 한다 |
 
 ## 아직 안 정해진 것 (만들면서 정하지 말 것)
 
@@ -38,3 +39,18 @@
 - `lsmman/lsmman.github.io` 레포는 공개이고 `https://lsmman.github.io/` 가 200 으로 열린다(옛 Jekyll 블로그).
 - `lsmman/lsmman.com` 레포가 이미 있는지는 확인하지 않았다. 4단계에서 만들기 전에 확인한다.
 - Hugo 다국어와 Hugo Bear Blog 조합, 한글 렌더링은 아무도 실제로 돌려 보지 않았다.
+
+## 출처: 옛 레포에서 옮겨 온 기록 (2026-12-04)
+
+`lsmman/blog` 의 `site/` 는 `lsmman/lsmman.com` 의 `main`(891376c)을 `git subtree add --prefix=site` 로 가져온 것이다. 아래 6개 커밋은 해시 그대로 `lsmman/blog` 기록에 남아 있다(`git log -- site/` 로 보인다).
+
+| 커밋 | 내용 |
+|---|---|
+| 3e41bb6 | docs: add README and initial planning doc |
+| 6b404e8 | feat: first local version of lsmman.com on Hugo Bear Blog |
+| 2240754 | feat: rename site title to "Theo lsmman Lim" |
+| 9c97805 | feat: use "Theo Lsmman Lim" as site title |
+| fb7fca2 | ci: deploy to GitHub Pages with Hugo; add root 404 page |
+| 891376c | docs: update DNS guide and README for the live Pages setup |
+
+옮기면서 바뀐 것: 테마 submodule 은 레포 루트 `.gitmodules` 의 `site/themes/hugo-bearblog`(같은 커밋 9538d34)로, 배포 워크플로는 `.github/workflows/site.yml` 로 옮겼다. 위 표 안의 "레포" 는 옮기기 전 `lsmman/lsmman.com` 을 뜻한다.

@@ -1,8 +1,12 @@
-name: Deploy to GitHub Pages
+name: Deploy lsmman.com (site/) to GitHub Pages
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'site/**'
+      - '.gitmodules'
+      - '.github/workflows/site.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +21,7 @@ concurrency:
 defaults:
   run:
     shell: bash
+    working-directory: site
 
 jobs:
   build:
@@ -46,12 +51,15 @@ jobs:
           HUGO_ENVIRONMENT: production
         # baseURL comes from hugo.toml (https://lsmman.com/) so share-preview
         # tags always point at the custom domain.
-        run: hugo --panicOnWarning --gc
+        run: |
+          # Build marker: lets us check which repo/commit served lsmman.com.
+          echo "lsmman/blog ${GITHUB_SHA}" > static/build.txt
+          hugo --panicOnWarning --gc
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./public
+          path: ./site/public
 
   deploy:
     needs: build
@@ -60,6 +68,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy lsmman.com (site/) to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
