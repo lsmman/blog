@@ -6,6 +6,8 @@ Theo가 Cloudflare 대시보드에 직접 넣는다. 워커는 Cloudflare 에 �
 
 사이트를 `lsmman/blog` 의 `site/` 로 옮기면서 Pages 사용자 도메인 `lsmman.com` 도 `lsmman/lsmman.com` 레포에서 `lsmman/blog` 레포로 옮겼다. Cloudflare DNS 레코드는 하나도 바꾸지 않았다(A·AAAA·`www` CNAME 은 레포가 아니라 계정 `lsmman.github.io` 를 가리키므로 그대로 쓴다). 지금 Pages 설정은 `gh api repos/lsmman/blog/pages` 로 본다. 워크플로는 `.github/workflows/site.yml`.
 
+전환 기록(2026-12-04, UTC): 02:47:22 옛 레포 `cname` 제거(`PUT /repos/lsmman/lsmman.com/pages cname=null`) → 02:47:24 이 레포에 `cname=lsmman.com` 저장 → 인증서는 바로 `approved`(lsmman.com, www.lsmman.com, 만료 2027-03-04), `https_enforced: true` → 02:47:28 `https://lsmman.com/build.txt` 가 `lsmman/blog e322aa2…` 로 응답. 끊김은 길어야 6초. 옛 레포 Pages 는 켜져 있지만 사용자 도메인이 없다.
+
 아래 "옮기기 전 상태" 표와 순서는 처음 도메인을 붙일 때(옛 레포 `lsmman/lsmman.com`) 기록이다.
 
 ## 옮기기 전 상태 (2026-12-04 10:05 KST, GitHub API 로 확인)
