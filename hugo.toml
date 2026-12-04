@@ -2,7 +2,7 @@ baseURL = "https://lsmman.com/"
 # Site title: the single place to change it. Header, <title>, og:site_name,
 # default og:title, RSS title and the root page all read this value.
 # static/images/og.png is drawn from it too: redraw with tools/og-image/.
-title = "Theo lsmman Lim"
+title = "Theo Lsmman Lim"
 theme = "hugo-bearblog"
 
 enableRobotsTXT = true
@@ -37,7 +37,7 @@ disableKinds = ["taxonomy", "term"]
     contentDir = "content/ko"
     [languages.ko.params]
       # Placeholder. Theo decides the real text later.
-      description = "Theo lsmman Lim 의 글"
+      description = "Theo Lsmman Lim 의 글"
       dateFormat = "2006-01-02"
     [[languages.ko.menus.main]]
       name = "홈"
@@ -59,7 +59,7 @@ disableKinds = ["taxonomy", "term"]
     contentDir = "content/en"
     [languages.en.params]
       # Placeholder. Theo decides the real text later.
-      description = "Writing by Theo lsmman Lim"
+      description = "Writing by Theo Lsmman Lim"
     [[languages.en.menus.main]]
       name = "Home"
       pageRef = "/"

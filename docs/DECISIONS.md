@@ -22,7 +22,8 @@
 | 14 | 누가 올리나 | "11.1" | 워커가 로컬에서 완성 → 스크린샷을 Theo가 봄 → OK 뒤 워커가 레포 생성·푸시·Pages 설정. DNS 는 Theo가 넣음 |
 | 15 | 샘플 글 | "12.1" | 한국어 1편, 영어 1편을 워커가 짧게 쓰고 "샘플" 표시. 산업혁명 글 초안은 넣지 않음 |
 | 16 | 예전 블로그 `lsmman.github.io` | "13.1" | 그대로 둔다. 링크도 안 건다 |
-| 17 | 사이트 제목 변경 (2026-12-04, 첫 로컬 스크린샷을 보고) | "Theo lsmman lim 으로 해줘" | 제목 `Theo lsmman Lim`. 대소문자(Theo·Lim 대문자, lsmman 소문자)는 PM 해석이고 Theo에게 확인 중. `hugo.toml` 의 `title` 한 곳과 `static/images/og.png` 만 바꾸면 되게 해 두었다. 레포 이름은 그대로 |
+| 17 | 사이트 제목 변경 (2026-12-04, 첫 로컬 스크린샷을 보고) | "Theo lsmman lim 으로 해줘" | 제목 `Theo lsmman Lim`. 대소문자(Theo·Lim 대문자, lsmman 소문자)는 PM 해석이고 Theo에게 확인 중. `hugo.toml` 의 `title` 한 곳과 `static/images/og.png` 만 바꾸면 되게 해 두었다. 레포 이름은 그대로 (**12-04 변경됨**: 대소문자는 #18) |
+| 18 | 제목 대소문자 (2026-12-04, l/I 비교 그림을 보고) | 3번 선택 | 제목 `Theo Lsmman Lim`. Pretendard 에서 소문자 l 이 대문자 I 처럼 보여("Theo Ismman Lim") 첫 글자를 대문자 L 로 바꿔 푼다. 글꼴 설정 cv05(꼬리 달린 l)는 쓰지 않는다. 도메인과 레포 이름 `lsmman.com` 은 소문자 그대로 |
 
 ## 아직 안 정해진 것 (만들면서 정하지 말 것)
 
