@@ -12,7 +12,7 @@
 
 ## lsmman.com (site/)
 
-`site/` 는 Theo 개인 사이트 https://lsmman.com 이다(Hugo + Bear Blog, 한국어·영어). 이 레포의 GitHub Pages 는 이 사이트 하나만 배포한다: `.github/workflows/site.yml`. 글 쓰는 법은 [site/README.md](site/README.md).
+`site/` 는 Theo 개인 사이트 https://lsmman.com 이다(Hugo + Bear Blog, 한국어·영어). 이 레포의 GitHub Pages 는 이 사이트 하나만 배포한다: `.github/workflows/site.yml`. **글 올리기·공개 절차: [site/docs/PUBLISHING.md](site/docs/PUBLISHING.md)** (에이전트용 요약은 [AGENTS.md](AGENTS.md)). 사이트 구조는 [site/README.md](site/README.md).
 
 **기존 Jekyll 배포는 꺼져 있다 (2026-12-04).** Pages 는 레포당 하나라 lsmman.com 에 자리를 넘겼다. `.github/workflows/pages.yml`(sites/tech-ko, sites/asset 빌드·배포)에서 push 트리거를 지우고 배포 job 에 `if: false` 를 넣었다. 수동 실행(workflow_dispatch)해도 job 은 건너뛴다. `sites/` 파일은 그대로 있다. 다시 켜면 lsmman.com 이 Jekyll 사이트로 덮이므로, 살리려면 다른 레포의 Pages 로 옮겨야 한다.
 
